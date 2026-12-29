@@ -1,0 +1,19 @@
+---
+
+ansible-navigator:
+  execution-environment:
+    enabled: true
+    container-engine: podman
+    image: ghcr.io/ansible/community-ansible-dev-tools:latest
+    pull:
+      policy: missing
+ 
+  mode: stdout
+
+  playbook-artifact: 
+    enable: false
+ 
+  
+  logging: 
+    level: warning
+    file: ./ansible-navigator.log
