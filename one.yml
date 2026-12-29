@@ -9,12 +9,13 @@
       ansible.builtin.dnf:
         name: httpd
         state: present
+
     - name: Start  httpd
       ansible.builtin.service:
-  
         name: httpd
         state: started
         enabled: true
+        
     - name: Create user
       ansible.builtin.user:
         name: pretty
