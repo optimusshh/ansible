@@ -1,0 +1,47 @@
+---
+
+ - name: Setup groups
+   hosts: all
+   become: true
+   
+   tasks: 
+    
+     - name: CReate group
+       ansible.builtin.group:
+         name: automation
+         state: present
+
+     - name: Create user
+       ansible.builtin.user:
+         name: rhceadmin
+         group: automation
+         state: present
+         shell: /bin/bash
+
+     - name: CReate directory
+       ansible.builtin.file:
+         path: /opt/rhce-mock
+         owner: rhceadmin
+         group: automation
+         state: directory
+         mode: 0775
+        
+ - name: WEbservers work
+   hosts: webservers
+   become: true
+    
+   tasks:
+      
+     - name: Installing httpd
+       ansible.builtin.dnf:
+         name: httpd
+         state: present
+  
+     - name: Start  httpd
+       ansible.builtin.service:
+         name: httpd
+         state: started
+         enabled: true
+        
+        
+     

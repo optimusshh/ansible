@@ -1,4 +1,12 @@
-[tester]
+[dev]
 192.168.122.100
+
+[test]
 192.168.122.150
+
+[prod]
 192.168.122.200
+
+[webservers:children]
+test
+prod
