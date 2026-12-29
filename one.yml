@@ -19,3 +19,8 @@
       ansible.builtin.user:
         name: pretty
         state: present
+
+    - name: Copy /etc/hosts
+      ansible.builtin.copy:
+        src: /etc/hosts
+        dest: /etc/hosts 
