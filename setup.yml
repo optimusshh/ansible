@@ -37,7 +37,7 @@
          name: httpd
          state: present
   
-     - name: Start  httpd
+     - name: START  httpd
        ansible.builtin.service:
          name: httpd
          state: started
