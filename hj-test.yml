@@ -1,0 +1,14 @@
+---
+ - name: Collect hostname
+   hosts: all
+   become: true
+
+   tasks:
+
+     - name: Get hostname
+       ansible.builtin.command:
+         cmd: hostname
+       register: hostname_output
+     - name: Display hostname
+       ansible.builtin.debug:
+         msg: "The hostname of the server is {{ hostname_output.stdout }}"

@@ -10,3 +10,6 @@
 [webservers:children]
 test
 prod
+
+[hj-test]
+hj-test[01-]
